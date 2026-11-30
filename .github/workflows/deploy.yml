@@ -36,4 +36,4 @@ jobs:
           port: 21
           local-dir: ./dist/
           server-dir: ./
-          dry-run: true
+          dry-run: false
