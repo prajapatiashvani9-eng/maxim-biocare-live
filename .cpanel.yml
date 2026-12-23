@@ -2,6 +2,4 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home2/a1786299/public_html
-    - npm ci
-    - npm run build
     - /bin/cp -a dist/. $DEPLOYPATH/
