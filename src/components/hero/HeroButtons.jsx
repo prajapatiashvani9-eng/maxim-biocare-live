@@ -1,65 +1,47 @@
 import { ArrowRight, Play } from "lucide-react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const HeroButtons = () => {
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  // Same navigation logic as Navbar About button
-  const goToSection = (event, sectionId) => {
+  const scrollToAbout = (event) => {
     event.preventDefault();
-
-    const scrollToSection = () => {
-      const section = document.getElementById(sectionId);
-
-      if (section) {
-        section.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }
-    };
-
-    if (location.pathname !== "/") {
-      navigate("/");
-      setTimeout(scrollToSection, 400);
-    } else {
-      scrollToSection();
+    const section = document.getElementById("about");
+    if (section) {
+      const headerOffset = 84;
+      const top =
+        section.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: "smooth",
+      });
     }
   };
 
   return (
-    <div className="mt-7 flex flex-wrap items-center gap-3 animate-fadeUp sm:mt-8 sm:gap-4">
-
+    <div className="mt-7 flex flex-wrap items-center gap-3 animate-fadeUp delay-500 sm:mt-8 sm:gap-4">
       {/* Explore Products */}
-      <a
-        href="/products"
-        onClick={(event) => {
-          event.preventDefault();
-          navigate("/products");
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }}
-        className="group inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-5 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-emerald-400 sm:gap-3 sm:px-7 sm:py-4 sm:text-base"
+      <Link
+        to="/products"
+        className="group inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-400 hover:shadow-xl hover:shadow-emerald-500/35 sm:gap-3 sm:px-7 sm:py-4 sm:text-base"
       >
         Explore Products
-
         <ArrowRight
           size={18}
-          className="transition-transform group-hover:translate-x-1"
+          className="transition-transform duration-300 group-hover:translate-x-1"
         />
-      </a>
+      </Link>
 
       {/* Discover Maxim - Scroll to About */}
       <a
-        href="/#about"
-        onClick={(event) => goToSection(event, "about")}
-        className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20 sm:gap-3 sm:px-7 sm:py-4 sm:text-base"
+        href="#about"
+        onClick={scrollToAbout}
+        className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300/60 hover:bg-white/20 sm:gap-3 sm:px-7 sm:py-4 sm:text-base"
       >
-        <Play size={17} />
-
+        <Play
+          size={17}
+          className="transition-transform duration-300 group-hover:scale-110"
+        />
         Discover Maxim
       </a>
-
     </div>
   );
 };

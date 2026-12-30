@@ -1,26 +1,20 @@
+import { GradientText } from "../common/AnimatedText";
+
 const ShowcaseContent = () => {
-return ( 
-    <div className="max-w-7xl mx-auto px-6 lg:px-10 mb-12">
-
-
-      <p className="section-label">
-        MAXIM BIO
-      </p>
+  return (
+    <div className="mx-auto mb-12 max-w-7xl px-6 lg:px-10">
+      <p className="section-label">MAXIM BIOCARE</p>
 
       <h2 className="section-title">
-        Healthcare built around
-        <span className="text-emerald-600">
-          {" "}people.
-        </span>
+        Healthcare built around <GradientText>people.</GradientText>
       </h2>
 
       <p className="body-text max-w-2xl">
-        Discover our commitment to pharmaceutical research,
-        scientific innovation and better healthcare solutions.
+        Discover our commitment to pharmaceutical research, scientific
+        innovation and better healthcare solutions.
       </p>
-
     </div>
-    );
+  );
 };
 
 export default ShowcaseContent;

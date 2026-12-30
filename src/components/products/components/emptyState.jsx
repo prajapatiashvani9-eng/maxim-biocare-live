@@ -1,17 +1,18 @@
 function EmptyState({ resetFilters }) {
   return (
-    <div className="col-span-full text-center py-16">
-      <h3 className="text-xl font-semibold text-gray-700">
+    <div className="col-span-full py-16 text-center animate-fadeUp">
+      <h3 className="text-xl font-semibold text-slate-800">
         No products found
       </h3>
 
-      <p className="text-gray-500 mt-2">
-        Try changing your search or filters.
+      <p className="mt-2 text-slate-500">
+        Try changing your search or filter selections.
       </p>
 
       <button
+        type="button"
         onClick={resetFilters}
-        className="mt-5 px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+        className="mt-5 cursor-pointer rounded-full bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-900"
       >
         Clear Filters
       </button>

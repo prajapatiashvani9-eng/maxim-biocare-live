@@ -1,27 +1,26 @@
 const BlogImage = () => {
-return ( 
-    <div className="relative"> <div className="rounded-[2rem] overflow-hidden"> <img
-           src="https://images.pexels.com/photos/3683074/pexels-photo-3683074.jpeg"
-           alt="Healthcare awareness"
-           loading="lazy"
-           className="w-full h-[350px] md:h-[500px] object-cover"
-         /> 
-    </div>
-    
-    
-      <div className="absolute -bottom-7 left-4 md:-left-5 bg-white text-slate-900 rounded-3xl p-6 shadow-2xl">
-        <p className="text-xs uppercase tracking-widest text-slate-400">
-          Featured Blog
+  return (
+    <div className="group relative">
+      <div className="overflow-hidden rounded-[2rem] border border-white/10">
+        <img
+          src="https://images.pexels.com/photos/3683074/pexels-photo-3683074.jpeg"
+          alt="Healthcare awareness"
+          loading="lazy"
+          className="h-[350px] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 md:h-[500px]"
+        />
+      </div>
+
+      <div className="animate-floatSlow absolute -bottom-7 left-4 rounded-3xl bg-white p-6 text-slate-900 shadow-2xl md:-left-5">
+        <p className="text-xs font-semibold uppercase tracking-widest text-emerald-600">
+          Featured Insight
         </p>
-    
-        <p className="mt-2 font-semibold">
+
+        <p className="mt-2 font-semibold text-slate-900">
           Making Healthcare Easier to Understand
         </p>
       </div>
     </div>
-
-);
+  );
 };
 
 export default BlogImage;
-

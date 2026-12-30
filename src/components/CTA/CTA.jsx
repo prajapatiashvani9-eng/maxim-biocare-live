@@ -1,29 +1,25 @@
 import CTAContent from "./CTAContent";
 import CTAButton from "./CTAButton";
+import Reveal from "../common/Reveal";
 
 const CTA = () => {
   return (
-    <section id="contact" className="py-24 px-6">
+    <section id="contact" className="scroll-mt-20 px-6 py-24">
+      <div className="mx-auto max-w-7xl">
+        <Reveal direction="zoom">
+          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-emerald-600 via-emerald-600 to-teal-700 px-8 py-16 shadow-2xl shadow-emerald-900/15 md:px-16">
+            {/* Ambient Background Glows */}
+            <div className="pointer-events-none absolute -right-20 -top-40 h-96 w-96 rounded-full bg-white/15 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-36 -left-24 h-80 w-80 rounded-full bg-teal-300/15 blur-3xl" />
 
-      <div className="max-w-7xl mx-auto">
+            <CTAContent />
 
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-emerald-600 px-8 py-16 md:px-16">
-
-          {/* Background Effect */}
-          <div className="absolute w-96 h-96 rounded-full bg-white/10 blur-3xl -right-20 -top-40" />
-
-          {/* CTA Content */}
-          <CTAContent />
-
-          {/* CTA Button */}
-          <div className="relative">
-            <CTAButton />
+            <div className="relative">
+              <CTAButton />
+            </div>
           </div>
-
-        </div>
-
+        </Reveal>
       </div>
-
     </section>
   );
 };

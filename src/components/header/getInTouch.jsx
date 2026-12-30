@@ -1,18 +1,18 @@
 import { ArrowUpRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const GetInTouch = () => {
-  const navigate = useNavigate();
-
   return (
-    <button
-      type="button"
-      onClick={() => navigate("/contact")}
-      className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-950 sm:px-6 sm:text-base"
+    <Link
+      to="/contact"
+      className="group inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-950 hover:shadow-lg sm:px-6"
     >
       Get in Touch
-      <ArrowUpRight size={18} />
-    </button>
+      <ArrowUpRight
+        size={17}
+        className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      />
+    </Link>
   );
 };
 

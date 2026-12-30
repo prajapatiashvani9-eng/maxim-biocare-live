@@ -6,16 +6,15 @@ import AboutMe from "./AboutMe/AboutMe";
 
 const AboutPage = () => {
   const location = useLocation();
+  const isAboutMe = location.pathname === "/about-me";
 
   return (
     <>
       <AboutTabs />
 
-      {location.pathname === "/about-me" ? (
-        <AboutMe />
-      ) : (
-        <AboutUs />
-      )}
+      <div key={location.pathname} className="animate-pageEnter">
+        {isAboutMe ? <AboutMe /> : <AboutUs />}
+      </div>
     </>
   );
 };

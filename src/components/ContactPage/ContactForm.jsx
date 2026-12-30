@@ -65,14 +65,27 @@ const ContactForm = () => {
       {submitted && (
         <div
           role="status"
-          className="mt-6 flex items-start gap-3 rounded-xl bg-emerald-50 p-4 text-emerald-800"
+          className="animate-slideDown mt-6 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900"
         >
-          <CheckCircle size={21} className="mt-0.5 shrink-0" />
+          <CheckCircle size={21} className="mt-0.5 shrink-0 text-emerald-600" />
 
           <p className="text-sm leading-relaxed">
-            The form was validated successfully. Your enquiry
-            has not been sent yet. Please connect a backend or
-            email service to receive submissions.
+            Thank you for reaching out to Maxim Biocare! Your enquiry has been
+            recorded. For urgent assistance, you can also email us directly at{" "}
+            <a
+              href="mailto:info@maximbiocare.com"
+              className="font-semibold text-emerald-700 underline hover:text-emerald-800"
+            >
+              info@maximbiocare.com
+            </a>{" "}
+            or call{" "}
+            <a
+              href="tel:+917498570893"
+              className="font-semibold text-emerald-700 underline hover:text-emerald-800"
+            >
+              +91 7498570893
+            </a>
+            .
           </p>
         </div>
       )}

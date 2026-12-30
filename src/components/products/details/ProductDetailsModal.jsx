@@ -34,7 +34,7 @@ function ProductDetailsModal({ product, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm sm:p-6"
+      className="animate-modalBackdrop fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm sm:p-6"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -45,29 +45,21 @@ function ProductDetailsModal({ product, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="product-modal-title"
-        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-white shadow-2xl sm:rounded-3xl"
+        className="animate-modalIn relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-white shadow-2xl sm:rounded-3xl"
       >
         <ModalHeader onClose={onClose} />
 
-        <ProductOverview product={product} />
+        <ProductOverview product={product} onClose={onClose} />
 
-        <ProductComposition
-          composition={product.composition}
-        />
+        <ProductComposition composition={product.composition} />
 
         <ProductInformation product={product} />
 
-        <ProductFeatures
-          features={product.keyFeatures}
-        />
+        <ProductFeatures features={product.keyFeatures} />
 
-        <ProductIndications
-          indications={product.indications}
-        />
+        <ProductIndications indications={product.indications} />
 
-        <ProductBrochure
-          brochure={product.brochure}
-        />
+        <ProductBrochure brochure={product.brochure} />
 
         <ModalFooter onClose={onClose} />
       </div>

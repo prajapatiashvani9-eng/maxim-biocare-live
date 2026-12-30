@@ -6,6 +6,7 @@ import {
   MapPin,
   Users,
 } from "lucide-react";
+import Reveal from "../../../common/Reveal";
 
 const CompanyDetails = () => {
   const statistics = [
@@ -57,123 +58,97 @@ const CompanyDetails = () => {
 
   return (
     <section className="bg-slate-50 px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
-
       <div className="mx-auto max-w-7xl">
-
         {/* Heading */}
-        <div className="mx-auto max-w-3xl text-center">
+        <Reveal>
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600 sm:text-sm">
+              Corporate Information
+            </p>
 
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600 sm:text-sm">
-            Corporate Information
-          </p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+              Company at a Glance
+            </h2>
 
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Company at a Glance
-          </h2>
-
-          <p className="mt-5 text-base leading-7 text-slate-600 sm:text-lg">
-            Key information about Maxim Biocare Private Limited,
-            including its incorporation and registered details.
-          </p>
-
-        </div>
+            <p className="mt-5 text-base leading-7 text-slate-600 sm:text-lg">
+              Key corporate details about Maxim Biocare Private Limited,
+              including its incorporation and registered information.
+            </p>
+          </div>
+        </Reveal>
 
         {/* Statistics cards */}
         <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-
-          {statistics.map((item) => {
+          {statistics.map((item, index) => {
             const Icon = item.icon;
 
             return (
-              <div
-                key={item.label}
-                className="group rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-900/5 sm:p-7"
-              >
+              <Reveal key={item.label} delay={index * 80}>
+                <div className="group h-full rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-900/5 sm:p-7">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 transition-colors duration-300 group-hover:bg-emerald-500">
+                    <Icon
+                      size={23}
+                      className="text-emerald-600 transition-colors duration-300 group-hover:text-white"
+                    />
+                  </div>
 
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 transition-colors duration-300 group-hover:bg-emerald-500">
+                  <p className="mt-6 text-sm text-slate-500">{item.label}</p>
 
-                  <Icon
-                    size={23}
-                    className="text-emerald-600 transition-colors duration-300 group-hover:text-white"
-                  />
-
+                  <p className="mt-2 text-xl font-semibold text-slate-900">
+                    {item.value}
+                  </p>
                 </div>
-
-                <p className="mt-6 text-sm text-slate-500">
-                  {item.label}
-                </p>
-
-                <p className="mt-2 text-xl font-semibold text-slate-900">
-                  {item.value}
-                </p>
-
-              </div>
+              </Reveal>
             );
           })}
-
         </div>
 
         {/* Company information */}
-        <div className="mt-8 overflow-hidden rounded-3xl border border-slate-200 bg-white">
+        <Reveal delay={140}>
+          <div className="mt-8 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+            <div className="border-b border-slate-100 px-6 py-6 sm:px-8">
+              <h3 className="text-xl font-semibold text-slate-900 sm:text-2xl">
+                Registered Company Details
+              </h3>
 
-          <div className="border-b border-slate-100 px-6 py-6 sm:px-8">
+              <p className="mt-2 text-sm text-slate-500">
+                Official incorporation and director overview.
+              </p>
+            </div>
 
-            <h3 className="text-xl font-semibold text-slate-900 sm:text-2xl">
-              Registered Company Details
-            </h3>
+            <div className="divide-y divide-slate-100">
+              {details.map((item) => {
+                const Icon = item.icon;
 
-            <p className="mt-2 text-sm text-slate-500">
-              Corporate information for reference.
-            </p>
+                return (
+                  <div
+                    key={item.label}
+                    className="grid grid-cols-1 gap-3 px-6 py-5 transition-colors duration-200 hover:bg-slate-50 sm:grid-cols-[240px_1fr] sm:gap-6 sm:px-8"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Icon size={18} className="shrink-0 text-emerald-600" />
 
-          </div>
+                      <span className="text-sm font-medium text-slate-500">
+                        {item.label}
+                      </span>
+                    </div>
 
-          <div className="divide-y divide-slate-100">
-
-            {details.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <div
-                  key={item.label}
-                  className="grid grid-cols-1 gap-3 px-6 py-5 transition-colors hover:bg-slate-50 sm:grid-cols-[220px_1fr] sm:gap-6 sm:px-8"
-                >
-
-                  <div className="flex items-center gap-3">
-
-                    <Icon
-                      size={18}
-                      className="shrink-0 text-emerald-600"
-                    />
-
-                    <span className="text-sm font-medium text-slate-500">
-                      {item.label}
-                    </span>
-
+                    <p className="break-words text-sm font-medium leading-6 text-slate-900 sm:text-base">
+                      {item.value}
+                    </p>
                   </div>
+                );
+              })}
+            </div>
 
-                  <p className="break-words text-sm font-medium leading-6 text-slate-900 sm:text-base">
-                    {item.value}
-                  </p>
-
-                </div>
-              );
-            })}
-
+            <div className="bg-slate-950 px-6 py-5 sm:px-8">
+              <p className="text-xs leading-6 text-white/65 sm:text-sm">
+                Registered under the Ministry of Corporate Affairs (MCA),
+                Government of India.
+              </p>
+            </div>
           </div>
-
-          <div className="bg-slate-950 px-6 py-5 sm:px-8">
-
-            <p className="text-xs leading-6 text-white/60 sm:text-sm">
-              Company information should be verified against the
-              latest Ministry of Corporate Affairs records before
-              publication or formal use.
-            </p>
-
-          </div>
-
-        </div>
-
+        </Reveal>
       </div>
     </section>
   );

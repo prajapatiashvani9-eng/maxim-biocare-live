@@ -1,25 +1,35 @@
+import { Link } from "react-router-dom";
+
 const FooterContact = () => {
-return ( 
-    <div> 
-        <h4 className="font-semibold mb-5">
-            Contact 
-        </h4>
+  return (
+    <div>
+      <h4 className="mb-5 font-semibold tracking-wide text-white">Contact</h4>
 
-        <div className="space-y-3 text-white/50">
-            <p>
-              Unit no 06, Aanandi Apartment, katemanivali Kalyan east Pin code 421306
-            </p>
+      <div className="space-y-3 text-white/55">
+        <Link
+          to="/contact"
+          className="block leading-relaxed transition-colors duration-300 hover:text-emerald-400"
+        >
+          Unit No. 06, Aanandi Apartment, Katemanivali, Kalyan East, Pin Code
+          421306
+        </Link>
 
-            <p>
-              info@maximbiocare.com
-            </p>
+        <a
+          href="mailto:info@maximbiocare.com"
+          className="footer-link"
+        >
+          info@maximbiocare.com
+        </a>
 
-            <p>
-              +91 7498570893
-            </p>
-          </div>
+        <a
+          href="tel:+917498570893"
+          className="footer-link"
+        >
+          +91 7498570893
+        </a>
+      </div>
     </div>
-    );
+  );
 };
 
 export default FooterContact;

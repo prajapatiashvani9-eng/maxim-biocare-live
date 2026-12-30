@@ -143,7 +143,7 @@ const products = [
     name: "Poolvita CZ",
     type: "Tab.",
     category: "Multivitamins & Antioxidants",
-    image: "/imgs/poolvita-cz.jpg",
+    image: "/imgs/poolvita-cz.png",
     description:
       "Multivitamin formulation supplemented with zinc.",
     shortDescription:
@@ -169,7 +169,7 @@ const products = [
     name: "CoEngine",
     type: "Tab.",
     category: "Multivitamins & Antioxidants",
-    image: "/imgs/coengine.jpg",
+    image: "/imgs/coengine.png",
     description:
       "Nutritional antioxidant formulation containing Co-enzyme Q10, Omega-3 and Vitamin E.",
     shortDescription:
@@ -334,7 +334,7 @@ const products = [
     name: "PYMOFY-1GM",
     type: "Tab.",
     category: "Antipyretic",
-    image: "/imgs/pymofy-1gm.jpg",
+    image: "/imgs/pymofy-1mg.jpg",
     description:
       "Paracetamol bilayer tablet with immediate-release and sustained-release components.",
     shortDescription:
@@ -362,7 +362,7 @@ const products = [
     name: "Defagrand",
     type: "Tab.",
     category: "Corticosteroid",
-    image: "/imgs/defagrand.jpg",
+    image: "/imgs/defagrand-6.jpg",
     description: "Tablet containing Deflazacort.",
     shortDescription: "Deflazacort tablet formulation.",
     composition: "Deflazacort 6 mg",

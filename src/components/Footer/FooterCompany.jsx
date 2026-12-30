@@ -4,135 +4,75 @@ const FooterCompany = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const therapeuticLinks = [
-    "Cardiology",
-    "Critical Care",
-    "Neurology",
-    "Respiratory",
-  ];
-
-  // Navigate to homepage sections
   const goToSection = (event, sectionId) => {
     event.preventDefault();
 
-    const scrollToSection = () => {
-      const section = document.getElementById(sectionId);
-
-      if (section) {
-        section.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }
-    };
-
     if (location.pathname !== "/") {
-      navigate("/");
-      setTimeout(scrollToSection, 400);
-    } else {
-      scrollToSection();
+      navigate("/", { state: { scrollTo: sectionId } });
+      return;
     }
-  };
 
-  // Go to homepage top
-  const goHome = (event) => {
-    event.preventDefault();
-
-    if (location.pathname !== "/") {
-      navigate("/");
-      setTimeout(() => {
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth",
-        });
-      }, 400);
-    } else {
+    const section = document.getElementById(sectionId);
+    if (section) {
+      const headerOffset = 84;
+      const top =
+        section.getBoundingClientRect().top + window.scrollY - headerOffset;
       window.scrollTo({
-        top: 0,
+        top: Math.max(0, top),
         behavior: "smooth",
       });
     }
   };
 
+  const handleHomeClick = () => {
+    if (location.pathname === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <div>
-      <h4 className="mb-5 font-semibold">Company</h4>
+      <h4 className="mb-5 font-semibold tracking-wide text-white">Company</h4>
 
-      <div className="flex flex-col space-y-3 text-white/50">
-
-        {/* Home */}
-        <a
-          href="/"
-          onClick={goHome}
-          className="footer-link"
-        >
+      <div className="flex flex-col space-y-3 text-white/55">
+        <Link to="/" onClick={handleHomeClick} className="footer-link">
           Home
-        </a>
+        </Link>
 
-        {/* About */}
+        <Link to="/about-us" className="footer-link">
+          About Us
+        </Link>
+
+        <Link to="/about-me" className="footer-link">
+          Leadership
+        </Link>
+
         <a
-          href="/#about"
-          onClick={(event) => goToSection(event, "about")}
+          href="#therapeutic"
+          onClick={(event) => goToSection(event, "therapeutic")}
           className="footer-link"
         >
-          About
+          Therapeutic Areas
         </a>
 
-        {/* Therapeutic Areas */}
-        {/* <p className="pt-1 text-sm font-semibold text-white/80">
-          Therapeutic Areas
-        </p> */}
-
-        {/* {therapeuticLinks.map((item) => (
-          <a
-            key={item}
-            href="/#therapeutic"
-            onClick={(event) =>
-              goToSection(event, "therapeutic")
-            }
-            className="footer-link pl-3"
-          >
-            {item}
-          </a>
-        ))} */}
-
-        {/* Blog */}
         <a
-          href="/#blog"
+          href="#blog"
           onClick={(event) => goToSection(event, "blog")}
           className="footer-link"
         >
           Blog
         </a>
 
-        {/* Contact */}
-        {/* <a
-          href="/#contact"
-          onClick={(event) => goToSection(event, "contact")}
-          className="footer-link"
-        >
-          Contact
-        </a> */}
-
-        {/* Products */}
-        <Link
-          to="/products"
-          className="footer-link"
-        >
+        <Link to="/products" className="footer-link">
           Products
         </Link>
 
-        {/* Get in Touch */}
-        <a
-          href="/#contact"
-          onClick={(event) => goToSection(event, "contact")}
-          className="footer-link"
-        >
-          Get in Touch
-        </a>
-
+        <Link to="/contact" className="footer-link">
+          Contact Us
+        </Link>
       </div>
     </div>
   );
 };
+
 export default FooterCompany;
