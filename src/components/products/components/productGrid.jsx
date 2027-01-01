@@ -3,7 +3,7 @@ import EmptyState from "./emptyState";
 
 function ProductGrid({ products, resetFilters, onViewDetails }) {
   return (
-    <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+    <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
       {products.length > 0 ? (
         products.map((product, index) => (
           <ProductCard

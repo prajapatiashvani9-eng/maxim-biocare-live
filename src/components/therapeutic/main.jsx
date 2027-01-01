@@ -7,18 +7,16 @@ const TherapeuticAreas = () => {
   return (
     <section
       id="therapeutic"
-      className="scroll-mt-20 bg-slate-50 py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-16 bg-slate-50 py-14 sm:scroll-mt-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        {/* Section Heading */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10">
         <Reveal>
           <TherapeuticHeader />
         </Reveal>
 
-        {/* Therapeutic Area Cards */}
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {therapeuticAreas.map((area, index) => (
-            <Reveal key={area.title} delay={index * 80} className="h-full">
+            <Reveal key={area.title} delay={index * 70} className="h-full">
               <TherapeuticCard area={area} index={index} />
             </Reveal>
           ))}

@@ -1,4 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { smoothScrollTo, smoothScrollToSection } from "../common/SmoothScroll";
 
 const FooterCompany = () => {
   const location = useLocation();
@@ -12,29 +13,22 @@ const FooterCompany = () => {
       return;
     }
 
-    const section = document.getElementById(sectionId);
-    if (section) {
-      const headerOffset = 84;
-      const top =
-        section.getBoundingClientRect().top + window.scrollY - headerOffset;
-      window.scrollTo({
-        top: Math.max(0, top),
-        behavior: "smooth",
-      });
-    }
+    smoothScrollToSection(sectionId);
   };
 
   const handleHomeClick = () => {
     if (location.pathname === "/") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      smoothScrollTo(0);
     }
   };
 
   return (
-    <div>
-      <h4 className="mb-5 font-semibold tracking-wide text-white">Company</h4>
+    <div className="md:col-span-4">
+      <h4 className="mb-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-400 sm:mb-3">
+        Quick Links
+      </h4>
 
-      <div className="flex flex-col space-y-3 text-white/55">
+      <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-white/65 sm:text-sm md:grid md:grid-cols-2 md:gap-x-4 md:gap-y-2">
         <Link to="/" onClick={handleHomeClick} className="footer-link">
           Home
         </Link>
@@ -68,7 +62,7 @@ const FooterCompany = () => {
         </Link>
 
         <Link to="/contact" className="footer-link">
-          Contact Us
+          Contact
         </Link>
       </div>
     </div>

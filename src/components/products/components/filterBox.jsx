@@ -10,16 +10,15 @@ function FilterBox({
   resetFilters,
 }) {
   const inputClasses =
-    "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition-all duration-200 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20";
+    "w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-base text-slate-900 outline-none transition-all duration-200 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 sm:px-4 sm:py-3 sm:text-sm";
 
   return (
-    <div className="mx-auto mb-10 max-w-7xl rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md animate-fadeUp delay-200">
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-        {/* Search */}
-        <div>
+    <div className="mx-auto mb-6 max-w-7xl rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-md sm:mb-10 sm:p-6 animate-fadeUp delay-200">
+      <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
+        <div className="col-span-2 md:col-span-1">
           <label
             htmlFor="product-search"
-            className="mb-2 block text-sm font-semibold text-slate-700"
+            className="mb-1.5 block text-xs font-semibold text-slate-700 sm:mb-2 sm:text-sm"
           >
             Search Product
           </label>
@@ -27,18 +26,17 @@ function FilterBox({
           <input
             id="product-search"
             type="text"
-            placeholder="Search by name, composition..."
+            placeholder="Search name or composition..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className={inputClasses}
           />
         </div>
 
-        {/* Type */}
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="product-type"
-            className="mb-2 block text-sm font-semibold text-slate-700"
+            className="mb-1.5 block text-xs font-semibold text-slate-700 sm:mb-2 sm:text-sm"
           >
             Product Type
           </label>
@@ -57,11 +55,10 @@ function FilterBox({
           </select>
         </div>
 
-        {/* Category */}
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="product-category"
-            className="mb-2 block text-sm font-semibold text-slate-700"
+            className="mb-1.5 block text-xs font-semibold text-slate-700 sm:mb-2 sm:text-sm"
           >
             Category
           </label>
@@ -81,12 +78,11 @@ function FilterBox({
         </div>
       </div>
 
-      {/* Reset Button */}
-      <div className="mt-5 flex justify-end">
+      <div className="mt-4 flex justify-end sm:mt-5">
         <button
           type="button"
           onClick={resetFilters}
-          className="cursor-pointer rounded-full bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-600"
+          className="min-h-[42px] w-full cursor-pointer rounded-full bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 active:scale-[0.98] hover:-translate-y-0.5 hover:bg-emerald-600 sm:w-auto"
         >
           Reset Filters
         </button>

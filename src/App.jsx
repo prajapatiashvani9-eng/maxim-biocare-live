@@ -12,6 +12,12 @@ import Footer from "./components/Footer/Footer";
 import ContactPage from "./components/ContactPage/ContactPage";
 import AboutPage from "./components/about/AboutPage/AboutPage";
 import { ScrollManager, PageTransition } from "./components/common/ScrollManager";
+import { SmoothScroll } from "./components/common/SmoothScroll";
+import PharmaCursor from "./components/common/PharmaCursor";
+import {
+  ScrollProgressBar,
+  ScrollToTopButton,
+} from "./components/common/ScrollEffects";
 
 function HomePage() {
   return (
@@ -29,7 +35,9 @@ function HomePage() {
 function App() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
+      <SmoothScroll />
       <ScrollManager />
+      <ScrollProgressBar />
       <Header />
 
       <PageTransition>
@@ -45,6 +53,8 @@ function App() {
       </PageTransition>
 
       <Footer />
+      <ScrollToTopButton />
+      <PharmaCursor />
     </div>
   );
 }

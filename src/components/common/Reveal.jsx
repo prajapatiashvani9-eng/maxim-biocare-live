@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
-const DIRECTION_CLASSES = {
+const HIDDEN_STATES = {
   up: "translate-y-10 opacity-0",
   down: "-translate-y-10 opacity-0",
-  left: "translate-x-10 opacity-0",
-  right: "-translate-x-10 opacity-0",
-  zoom: "scale-95 opacity-0",
+  left: "translate-x-8 opacity-0",
+  right: "-translate-x-8 opacity-0",
+  zoom: "scale-[0.94] translate-y-5 opacity-0",
+  "clip-up": "translate-y-8 scale-[0.98] opacity-0",
   none: "opacity-0",
 };
 
@@ -15,6 +16,7 @@ const Reveal = ({
   delay = 0,
   direction = "up",
   duration = 700,
+  once = false,
 }) => {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -32,7 +34,12 @@ const Reveal = ({
       ([entry]) => {
         if (entry.isIntersecting) {
           setVisible(true);
-          observer.unobserve(element);
+          if (once) observer.unobserve(element);
+        } else if (
+          !once &&
+          entry.boundingClientRect.top > window.innerHeight * 0.9
+        ) {
+          setVisible(false);
         }
       },
       {
@@ -44,19 +51,21 @@ const Reveal = ({
     observer.observe(element);
 
     return () => observer.disconnect();
-  }, []);
+  }, [once]);
 
-  const hiddenClass = DIRECTION_CLASSES[direction] || DIRECTION_CLASSES.up;
+  const hiddenClass = HIDDEN_STATES[direction] || HIDDEN_STATES.up;
 
   return (
     <div
       ref={ref}
       style={{
-        transitionDelay: `${delay}ms`,
-        transitionDuration: `${duration}ms`,
+        transitionDelay: visible ? `${delay}ms` : "0ms",
+        transitionDuration: `${visible ? duration : 250}ms`,
       }}
-      className={`transition-all ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity] ${
-        visible ? "translate-x-0 translate-y-0 scale-100 opacity-100" : hiddenClass
+      className={`transition-[transform,opacity] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[transform,opacity] ${
+        visible
+          ? "translate-x-0 translate-y-0 scale-100 opacity-100"
+          : hiddenClass
       } ${className}`}
     >
       {children}

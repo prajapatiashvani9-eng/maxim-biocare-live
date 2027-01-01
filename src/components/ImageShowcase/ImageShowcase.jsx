@@ -4,14 +4,15 @@ import Reveal from "../common/Reveal";
 
 const ImageShowcase = () => {
   return (
-    <section className="overflow-hidden bg-white py-24">
-      <Reveal>
+    <section
+      className="overflow-hidden bg-white py-14 sm:py-24"
+      style={{ contain: "layout paint" }}
+    >
+      <Reveal once>
         <ShowcaseContent />
       </Reveal>
 
-      <Reveal delay={120}>
-        <ShowcaseImages />
-      </Reveal>
+      <ShowcaseImages />
     </section>
   );
 };

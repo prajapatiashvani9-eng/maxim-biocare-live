@@ -3,10 +3,10 @@ import { WordReveal, GradientText } from "../../common/AnimatedText";
 
 function Heading() {
   return (
-    <div className="mb-10 text-center">
+    <div className="mb-7 text-center sm:mb-10">
       <nav
         aria-label="Breadcrumb"
-        className="mb-4 inline-flex items-center gap-2 text-sm text-slate-500 animate-fadeUp"
+        className="mb-3 inline-flex items-center gap-2 text-xs text-slate-500 sm:mb-4 sm:text-sm animate-fadeUp"
       >
         <Link
           to="/"
@@ -22,7 +22,7 @@ function Heading() {
         MAXIM BIOCARE PORTFOLIO
       </p>
 
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
+      <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-slate-900 sm:mt-3 sm:text-4xl md:text-5xl">
         <WordReveal text="Our" baseDelay={80} stagger={80} />{" "}
         <GradientText>
           <WordReveal
@@ -34,9 +34,9 @@ function Heading() {
         </GradientText>
       </h1>
 
-      <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-500 sm:text-base animate-fadeUp delay-300">
-        Explore our range of quality pharmaceutical formulations across
-        critical care, antibiotics, multivitamins, gastro and daily wellness.
+      <p className="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-500 sm:mt-3 sm:text-base animate-fadeUp delay-300">
+        Explore our range of quality pharmaceutical formulations across critical
+        care, antibiotics, multivitamins, gastro and daily wellness.
       </p>
     </div>
   );

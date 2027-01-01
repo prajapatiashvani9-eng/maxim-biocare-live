@@ -3,39 +3,79 @@ import { Link } from "react-router-dom";
 import { fallbackFor } from "../utils/fallbackGradient";
 
 function ProductOverview({ product, onClose }) {
+  const galleryImages =
+    product.gallery && product.gallery.length > 0
+      ? product.gallery
+      : product.image
+      ? [product.image]
+      : [];
+
+  const [activeIndex, setActiveIndex] = useState(0);
   const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
+    setActiveIndex(0);
     setImageError(false);
   }, [product]);
 
+  const activeImage = galleryImages[activeIndex] || product.image;
   const description = product.description || product.shortDescription;
-  const showImage = Boolean(product.image) && !imageError;
+  const showImage = Boolean(activeImage) && !imageError;
 
   return (
-    <div className="grid grid-cols-1 gap-7 p-5 sm:p-7 md:grid-cols-[0.85fr_1.15fr] md:gap-9">
-      {/* Product Image */}
-      <div className="flex min-h-[240px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-slate-50 to-emerald-50 p-5 sm:min-h-[320px]">
-        {showImage ? (
-          <img
-            src={product.image}
-            alt={product.name}
-            className="max-h-[320px] w-full rounded-xl object-contain"
-            onError={() => setImageError(true)}
-          />
-        ) : (
-          <div
-            className="flex h-full min-h-[220px] w-full flex-col items-center justify-center rounded-xl p-6 text-center text-white"
-            style={{
-              background: fallbackFor(product.category || product.name),
-            }}
-          >
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">
-              {product.type}
-            </span>
-            <p className="mt-2 text-2xl font-bold tracking-tight">
-              {product.name}
-            </p>
+    <div className="grid grid-cols-1 gap-5 p-4 sm:gap-7 sm:p-7 md:grid-cols-[0.9fr_1.1fr] md:gap-9">
+      {/* Auto-fit Studio Image Container + Optional Gallery Thumbnails */}
+      <div className="flex flex-col gap-3">
+        <div className="flex min-h-[210px] items-center justify-center overflow-hidden rounded-2xl border border-slate-100 bg-gradient-to-br from-slate-50 via-white to-emerald-50/50 p-4 sm:min-h-[300px] sm:p-6">
+          {showImage ? (
+            <img
+              src={activeImage}
+              alt={product.name}
+              className="h-auto max-h-[260px] w-auto max-w-full rounded-xl object-contain shadow-md transition-opacity duration-300 sm:max-h-[340px]"
+              onError={() => setImageError(true)}
+            />
+          ) : (
+            <div
+              className="flex h-full min-h-[190px] w-full flex-col items-center justify-center rounded-xl p-5 text-center text-white sm:min-h-[240px]"
+              style={{
+                background: fallbackFor(product.category || product.name),
+              }}
+            >
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">
+                {product.type}
+              </span>
+              <p className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
+                {product.name}
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* Clickable Thumbnail Switcher when product has multiple pack images */}
+        {galleryImages.length > 1 && (
+          <div className="flex items-center justify-center gap-2.5">
+            {galleryImages.map((src, idx) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => {
+                  setActiveIndex(idx);
+                  setImageError(false);
+                }}
+                className={`h-14 w-14 cursor-pointer overflow-hidden rounded-xl border-2 bg-white p-1 transition-all duration-200 ${
+                  idx === activeIndex
+                    ? "border-emerald-600 shadow-sm ring-2 ring-emerald-500/20"
+                    : "border-slate-200 opacity-70 hover:opacity-100"
+                }`}
+                aria-label={`View image ${idx + 1} of ${product.name}`}
+              >
+                <img
+                  src={src}
+                  alt=""
+                  className="h-full w-full object-contain"
+                />
+              </button>
+            ))}
           </div>
         )}
       </div>
@@ -56,19 +96,19 @@ function ProductOverview({ product, onClose }) {
           )}
         </div>
 
-        <h3 className="mt-5 text-2xl font-bold text-slate-900 sm:text-3xl">
+        <h3 className="mt-4 text-xl font-bold text-slate-900 sm:mt-5 sm:text-3xl">
           {product.name}
         </h3>
 
         {description && (
-          <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
+          <p className="mt-3 text-sm leading-7 text-slate-600 sm:mt-4 sm:text-base">
             {description}
           </p>
         )}
 
-        <div className="mt-6 h-1 w-16 rounded-full bg-emerald-500" />
+        <div className="mt-5 h-1 w-14 rounded-full bg-emerald-500 sm:mt-6 sm:w-16" />
 
-        <p className="mt-4 text-sm leading-6 text-slate-500">
+        <p className="mt-3.5 text-sm leading-6 text-slate-500 sm:mt-4">
           Need more details or distribution info?{" "}
           <Link
             to="/contact"

@@ -1,3 +1,5 @@
+// Helper to reliably resolve product images from public/imgs/
+const img = (filename) => `${import.meta.env.BASE_URL}imgs/${filename}`;
 
 const products = [
   // ================= TRACE MINERALS =================
@@ -7,7 +9,7 @@ const products = [
     name: "Sipmin-9",
     type: "Syp.",
     category: "Trace Minerals & Antioxidants",
-    image: "/imgs/sipmin-9.jpg",
+    image: img("sipmin-9.jpg"),
     description:
       "Cell integrity antioxidant and liquid immunity booster containing essential trace minerals.",
     shortDescription:
@@ -35,7 +37,7 @@ const products = [
     name: "NEF Diet HP",
     type: "Sachet",
     category: "Renal Nutrition",
-    image: "/imgs/nef-diet-hp.jpg",
+    image: img("nef-diet-hp.jpg"),
     description:
       "High-protein, low-electrolyte, sucrose-free renal nutritional supplement.",
     shortDescription:
@@ -62,7 +64,7 @@ const products = [
     name: "Constileave",
     type: "Sachet",
     category: "Constipation Management",
-    image: "/imgs/constileave.jpg",
+    image: img("constileave.jpg"),
     description:
       "Fiber and prebiotic based powder containing Lactitol, Inulin and Isabgol.",
     shortDescription:
@@ -89,7 +91,7 @@ const products = [
     name: "Vomileave MD",
     type: "Tab.",
     category: "Antiemetic",
-    image: "/imgs/vomileave-md.jpg",
+    image: img("vomileave-md.jpg"),
     description:
       "Mouth-dissolving tablet containing Prochlorperazine Maleate.",
     shortDescription:
@@ -116,7 +118,7 @@ const products = [
     name: "Poolvita D",
     type: "Tab.",
     category: "Multivitamins & Antioxidants",
-    image: "/imgs/poolvita-d.jpg",
+    image: img("poolvita-d.jpg"),
     description:
       "Multivitamin and antioxidant formulation with vitamins and essential nutrients.",
     shortDescription:
@@ -143,7 +145,7 @@ const products = [
     name: "Poolvita CZ",
     type: "Tab.",
     category: "Multivitamins & Antioxidants",
-    image: "/imgs/poolvita-cz.png",
+    image: img("poolvita-cz.png"),
     description:
       "Multivitamin formulation supplemented with zinc.",
     shortDescription:
@@ -169,7 +171,7 @@ const products = [
     name: "CoEngine",
     type: "Tab.",
     category: "Multivitamins & Antioxidants",
-    image: "/imgs/coengine.png",
+    image: img("coengine.png"),
     description:
       "Nutritional antioxidant formulation containing Co-enzyme Q10, Omega-3 and Vitamin E.",
     shortDescription:
@@ -197,7 +199,7 @@ const products = [
     name: "CoraMaxim",
     type: "Tab.",
     category: "Calcium & Trace Elements",
-    image: "/imgs/coramaxim.jpg",
+    image: img("coramaxim.jpg"),
     description:
       "Calcium and trace element supplement containing calcium, vitamin D3, magnesium and zinc.",
     shortDescription:
@@ -225,7 +227,7 @@ const products = [
     name: "Rgood DSR",
     type: "Cap.",
     category: "PPI & Antacid",
-    image: "/imgs/rgood-dsr.jpg",
+    image: img("rgood-dsr.jpg"),
     description:
       "Capsule formulation containing a proton pump inhibitor and sustained-release domperidone.",
     shortDescription:
@@ -251,7 +253,7 @@ const products = [
     name: "RaftMaxim",
     type: "Syp.",
     category: "GERD, Indigestion & Antacid",
-    image: "/imgs/raftmaxim.jpg",
+    image: img("raftmaxim.jpg"),
     description:
       "Antacid formulation designed for management of acid-related digestive discomfort.",
     shortDescription:
@@ -279,7 +281,7 @@ const products = [
     name: "Platehenz",
     type: "Tab.",
     category: "Platelet Support",
-    image: "/imgs/platehenz.jpg",
+    image: img("platehenz.jpg"),
     description:
       "Nutritional formulation containing Carica Papaya, Tinospora Cordifolia, Goat Milk Powder and Vitamin E.",
     shortDescription:
@@ -307,7 +309,7 @@ const products = [
     name: "ManoMax",
     type: "Tab.",
     category: "UTI Management",
-    image: "/imgs/manomax.jpg",
+    image: img("manomax.jpg"),
     description:
       "Nutritional formulation containing D-Mannose and Cranberry extract.",
     shortDescription:
@@ -334,7 +336,7 @@ const products = [
     name: "PYMOFY-1GM",
     type: "Tab.",
     category: "Antipyretic",
-    image: "/imgs/pymofy-1mg.jpg",
+    image: img("pymofy-1mg.jpg"),
     description:
       "Paracetamol bilayer tablet with immediate-release and sustained-release components.",
     shortDescription:
@@ -362,21 +364,21 @@ const products = [
     name: "Defagrand",
     type: "Tab.",
     category: "Corticosteroid",
-    image: "/imgs/defagrand-6.jpg",
+    image: img("defagrand-6.jpg"),
     description: "Tablet containing Deflazacort.",
     shortDescription: "Deflazacort tablet formulation.",
     composition: "Deflazacort 6 mg",
     packSize: null,
     dosageForm: "Tablet",
-    storageInstructions: null,
-    storageTemperature: null,
+    storageInstructions: "Store in a cool & dry place below 25°C. Protect from direct light & moisture.",
+    storageTemperature: "Below 25°C",
     manufacturer: null,
     marketingCompany: "Maxim Biocare",
     indications: [],
-    keyFeatures: [],
+    keyFeatures: ["Deflazacort 6 mg uncoated tablet"],
     productCode: null,
     brochure: null,
-    gallery: [],
+    gallery: [img("defagrand-6.jpg"), img("deflazacort2.png")],
     isActive: true,
   },
 
@@ -387,7 +389,7 @@ const products = [
     name: "MVIPool-CP",
     type: "Inj.",
     category: "Critical Care - Multivitamins & Antioxidants",
-    image: "/imgs/mvipool-cp.jpg",
+    image: img("mvipool-cp.jpg"),
     description:
       "Combination injectable pack containing vitamin C, methylcobalamin, folic acid and nicotinamide.",
     shortDescription:
@@ -414,7 +416,7 @@ const products = [
     name: "MVIPool",
     type: "Inj.",
     category: "Critical Care - Multivitamins",
-    image: "/imgs/mvipool.jpg",
+    image: img("mvipool.jpg"),
     description:
       "Multivitamin injection containing methylcobalamin, nicotinamide, pyridoxine and D-panthenol.",
     shortDescription:
@@ -442,7 +444,7 @@ const products = [
     name: "Maxeso",
     type: "Inj.",
     category: "PPI",
-    image: "/imgs/maxeso.jpg",
+    image: img("maxeso.jpg"),
     description:
       "Proton pump inhibitor injection containing Esomeprazole.",
     shortDescription: "Esomeprazole injectable formulation.",
@@ -468,7 +470,7 @@ const products = [
     name: "CefMaxim",
     type: "Inj.",
     category: "Antibiotics",
-    image: "/imgs/cefmaxim.jpg",
+    image: img("cefmaxim.jpg"),
     description:
       "Antibiotic injection containing Cefoperazone and Sulbactam.",
     shortDescription: "Combination antibiotic injection.",
@@ -493,7 +495,7 @@ const products = [
     name: "LactoCheck 1.125 Gm",
     type: "Inj.",
     category: "Antibiotics",
-    image: "/imgs/lactocheck-1-125-gm.jpg",
+    image: img("lactocheck-1-125-gm.jpg"),
     description:
       "Fourth-generation cephalosporin antibiotic combination with beta-lactamase inhibitor.",
     shortDescription: "Combination antibiotic injection.",
@@ -518,7 +520,7 @@ const products = [
     name: "Meromaxim",
     type: "Inj.",
     category: "Antibiotics",
-    image: "/imgs/meromaxim.jpg",
+    image: img("meromaxim.jpg"),
     description:
       "Carbapenem antibiotic injection containing Meropenem.",
     shortDescription: "Meropenem injectable formulation.",
@@ -530,10 +532,10 @@ const products = [
     manufacturer: null,
     marketingCompany: "Maxim Biocare",
     indications: [],
-    keyFeatures: [],
+    keyFeatures: ["Available in 1 gm & 500 mg single-dose vials"],
     productCode: null,
     brochure: null,
-    gallery: [],
+    gallery: [img("meromaxim.jpg"), img("meromaxim-500.jpg")],
     isActive: true,
   },
 
@@ -543,7 +545,7 @@ const products = [
     name: "MeroMaxim-S",
     type: "Inj.",
     category: "Antibiotics",
-    image: "/imgs/meromaxim-s.jpg",
+    image: img("meromaxim-s.jpg"),
     description:
       "Carbapenem antibiotic combination containing Meropenem and Sulbactam.",
     shortDescription: "Combination antibiotic injection.",

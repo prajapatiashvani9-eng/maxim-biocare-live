@@ -1,27 +1,34 @@
-import { ArrowDown, ArrowUpRight, ShieldCheck } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  ShieldCheck,
+  Building2,
+  MapPin,
+  CalendarDays,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import { WordReveal, GradientText } from "../../../common/AnimatedText";
+import { smoothScrollToSection } from "../../../common/SmoothScroll";
 
 const AboutUsHero = () => {
-  const scrollToCompany = () => {
-    const element = document.getElementById("company-intro");
-    if (element) {
-      const top = element.getBoundingClientRect().top + window.scrollY - 84;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-    }
-  };
-
   return (
-    <section className="relative isolate overflow-hidden bg-slate-950 px-5 pb-20 pt-16 text-white sm:px-8 sm:pb-24 sm:pt-20 lg:px-10 lg:pb-28 lg:pt-24">
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute -right-32 -top-20 -z-10 h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl sm:h-96 sm:w-96" />
-      <div className="pointer-events-none absolute -bottom-32 -left-20 -z-10 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl" />
+    <section className="relative isolate overflow-hidden bg-slate-950 px-4 pb-14 pt-6 text-white sm:px-8 sm:pb-20 sm:pt-8 lg:px-10 lg:pb-24 lg:pt-10">
+      <div className="pointer-events-none absolute -right-28 -top-12 -z-10 h-72 w-72 rounded-full bg-emerald-500/15 blur-3xl sm:h-96 sm:w-96" />
+      <div className="pointer-events-none absolute -bottom-28 -left-20 -z-10 h-64 w-64 rounded-full bg-teal-400/15 blur-3xl sm:h-80 sm:w-80" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.65) 1px, transparent 0)",
+          backgroundSize: "26px 26px",
+        }}
+      />
 
       <div className="mx-auto max-w-7xl">
-        {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-8 flex items-center gap-2 text-sm text-white/55 animate-fadeUp"
+          className="mb-5 flex items-center gap-2 text-xs text-white/55 sm:mb-7 sm:text-sm animate-fadeUp"
         >
           <Link
             to="/"
@@ -33,83 +40,125 @@ const AboutUsHero = () => {
           <span className="font-medium text-emerald-400">About Us</span>
         </nav>
 
-        {/* Label */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-sm animate-fadeUp delay-100">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300 sm:text-sm">
-            About Maxim Biocare
-          </span>
-        </div>
+        <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3.5 py-1.5 backdrop-blur-sm animate-fadeUp delay-100">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300 sm:text-xs">
+                Maxim Biocare Private Limited
+              </span>
+            </div>
 
-        {/* Heading */}
-        <h1 className="mt-7 max-w-5xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-          <WordReveal text="Advancing Healthcare" baseDelay={100} stagger={80} />
-          <br />
-          <WordReveal text="Through" baseDelay={260} stagger={80} />{" "}
-          <GradientText variant="light">
-            <WordReveal
-              text="Quality & Care."
-              baseDelay={340}
-              stagger={80}
-              wordClassName="text-gradient-emerald-light"
-            />
-          </GradientText>
-        </h1>
+            <h1 className="mt-4 text-[1.9rem] font-semibold leading-[1.12] tracking-tight sm:mt-6 sm:text-5xl lg:text-6xl">
+              <WordReveal
+                text="Advancing Healthcare"
+                baseDelay={80}
+                stagger={75}
+              />
+              <br />
+              <WordReveal text="Through" baseDelay={230} stagger={75} />{" "}
+              <GradientText variant="light">
+                <WordReveal
+                  text="Quality & Care."
+                  baseDelay={310}
+                  stagger={80}
+                  wordClassName="text-gradient-emerald-light"
+                />
+              </GradientText>
+            </h1>
 
-        {/* Description */}
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg sm:leading-8 animate-fadeUp delay-300">
-          Discover Maxim Biocare Private Limited, an Indian pharmaceutical
-          enterprise focused on the trade, distribution and supply of
-          pharmaceutical and healthcare products.
-        </p>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:mt-6 sm:text-lg sm:leading-8 animate-fadeUp delay-300">
+              An Indian pharmaceutical enterprise dedicated to the trade,
+              distribution and reliable supply of quality medicinal and
+              healthcare formulations.
+            </p>
 
-        {/* Buttons */}
-        <div className="mt-9 flex flex-wrap items-center gap-4 animate-fadeUp delay-400">
-          <button
-            type="button"
-            onClick={scrollToCompany}
-            className="group inline-flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-400 sm:px-7 sm:text-base"
-          >
-            Discover Our Company
-            <ArrowDown
-              size={18}
-              className="transition-transform duration-300 group-hover:translate-y-1"
-            />
-          </button>
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-4 animate-fadeUp delay-400">
+              <button
+                type="button"
+                onClick={() => smoothScrollToSection("company-intro")}
+                className="btn-glass-emerald group inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 py-3 text-xs font-semibold transition-all duration-300 active:scale-95 hover:-translate-y-0.5 sm:min-h-[50px] sm:gap-2.5 sm:px-7 sm:text-base"
+              >
+                <span>Our Story</span>
+                <ArrowDown
+                  size={16}
+                  className="transition-transform duration-300 group-hover:translate-y-0.5"
+                />
+              </button>
 
-          <Link
-            to="/contact"
-            className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400 hover:text-emerald-400 sm:px-7 sm:text-base"
-          >
-            Get In Touch
-            <ArrowUpRight
-              size={18}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </Link>
-        </div>
-
-        {/* Company highlights */}
-        <div className="mt-16 grid max-w-3xl grid-cols-1 gap-4 border-t border-white/10 pt-8 sm:grid-cols-3 sm:gap-6 animate-fadeUp delay-500">
-          <div className="flex items-start gap-3">
-            <ShieldCheck size={22} className="mt-1 shrink-0 text-emerald-400" />
-
-            <div>
-              <p className="font-semibold text-white">Quality Focus</p>
-              <p className="mt-1 text-sm text-white/55">
-                A commitment to quality-driven healthcare.
-              </p>
+              <Link
+                to="/contact"
+                className="group inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/[0.07] px-4 py-3 text-xs font-semibold text-white backdrop-blur-md transition-all duration-300 active:scale-95 hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-white/15 sm:min-h-[50px] sm:gap-2 sm:px-7 sm:text-base"
+              >
+                <span>Get In Touch</span>
+                <ArrowUpRight
+                  size={16}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </Link>
             </div>
           </div>
 
-          <div>
-            <p className="text-2xl font-semibold text-emerald-400">2024</p>
-            <p className="mt-1 text-sm text-white/55">Year of Incorporation</p>
-          </div>
+          <div className="lg:col-span-5 animate-fadeUp delay-400">
+            <div className="grid grid-cols-3 gap-2 sm:hidden">
+              <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-3 text-center backdrop-blur-md">
+                <CalendarDays size={16} className="mx-auto text-emerald-400" />
+                <p className="mt-1.5 text-base font-bold text-white">2024</p>
+                <p className="text-[10px] text-white/55">Incorporated</p>
+              </div>
 
-          <div>
-            <p className="text-2xl font-semibold text-emerald-400">Mumbai</p>
-            <p className="mt-1 text-sm text-white/55">Maharashtra, India</p>
+              <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-3 text-center backdrop-blur-md">
+                <MapPin size={16} className="mx-auto text-emerald-400" />
+                <p className="mt-1.5 text-base font-bold text-white">Mumbai</p>
+                <p className="text-[10px] text-white/55">Maharashtra</p>
+              </div>
+
+              <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-3 text-center backdrop-blur-md">
+                <ShieldCheck size={16} className="mx-auto text-emerald-400" />
+                <p className="mt-1.5 text-base font-bold text-white">21+</p>
+                <p className="text-[10px] text-white/55">Products</p>
+              </div>
+            </div>
+
+            <div className="hidden rounded-3xl border border-white/12 bg-white/[0.05] p-6 backdrop-blur-xl sm:block lg:p-7">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-400">
+                    Corporate Profile
+                  </p>
+                  <p className="mt-1 text-base font-semibold text-white">
+                    Maxim Biocare Pvt. Ltd.
+                  </p>
+                </div>
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400">
+                  <Building2 size={20} />
+                </span>
+              </div>
+
+              <div className="mt-5 grid grid-cols-3 gap-4">
+                <div>
+                  <p className="text-2xl font-bold text-emerald-400">2024</p>
+                  <p className="mt-1 text-xs text-white/60">Incorporated</p>
+                </div>
+
+                <div>
+                  <p className="text-2xl font-bold text-white">Mumbai</p>
+                  <p className="mt-1 text-xs text-white/60">Headquarters</p>
+                </div>
+
+                <div>
+                  <p className="text-2xl font-bold text-emerald-400">21+</p>
+                  <p className="mt-1 text-xs text-white/60">Formulations</p>
+                </div>
+              </div>
+
+              <div className="mt-5 flex items-center gap-2.5 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200">
+                <ShieldCheck size={16} className="shrink-0 text-emerald-400" />
+                <span>
+                  Registered Private Limited Pharma Enterprise • MCA India
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
